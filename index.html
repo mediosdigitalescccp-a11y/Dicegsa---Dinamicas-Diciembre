@@ -259,7 +259,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 
   const VID = {};
   const topA = [...M].sort((a, b) => b.alcance - a.alcance)[0];
-  document.getElementById('tiles').innerHTML = [['Impresiones', F.int(imp), M.length === 1 ? 'una dinámica' : (NUM[M.length] || M.length) + ' dinámicas'], ['Interacciones', F.int(inter), F.pct1(inter / imp) + ' de interacción'], ['Comentarios', F.int(com), M.length === 1 ? 'participación en la dinámica' : 'participación en las dinámicas'], [M.length === 1 ? 'Alcance' : 'Alcance mayor', F.int(topA.alcance), M.length === 1 ? 'usuarios únicos · ' + topA.marca : topA.marca, COL[topA.marca]]]
+  document.getElementById('tiles').innerHTML = [['Impresiones', F.int(imp), M.length === 1 ? 'una dinámica' : (NUM[M.length] || M.length) + ' dinámicas'], ['Interacciones', F.int(inter), F.pct1(inter / imp) + ' de interacción'], ['Comentarios', F.int(com), M.length === 1 ? 'participación en la dinámica' : 'participación en las dinámicas'], [M.length === 1 ? 'Alcance' : 'Alcance mayor', F.int(topA.alcance), M.length === 1 ? 'alcance de ' + topA.marca : topA.marca, COL[topA.marca]]]
     .map(([a, b, c, col]) => `<div class="tile" style="--c:${col || 'var(--cyan)'}"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('');
 
   // Comparativo
@@ -284,8 +284,8 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
         'Mantener la optimización hacia interacción con la publicación y la puja de menor costo mientras el costo por comentario se sostenga en este nivel.'],
       ['Plataforma', 'var(--c-ig)', `Instagram concentra el <b>${F.pct(igs)}</b> de las impresiones y Facebook el <b>${F.pct(fbs)}</b>. La entrega automática está llevando el presupuesto a la red donde la dinámica rinde más.`,
         'Conservar las ubicaciones automáticas y revisar la participación de Facebook al cierre; si se quiere controlar su peso, separar un conjunto de anuncios por red.'],
-      ['Ritmo y frecuencia', COL[m.marca], `La frecuencia va en <b>${F.d2(m.frecuencia)}</b> con <b>${F.int(m.alcance)}</b> usuarios alcanzados.${T.dias > 1 ? ` El ${dn(hi.fecha)} sumó <b>${F.pct(hi.impresiones / lo.impresiones - 1)}</b> más impresiones que el ${dn(lo.fecha)} y ${F.int(hi.comentarios)} comentarios.` : ''}`,
-        'La audiencia está lejos de saturarse: se puede ampliar el alcance cuidando que la frecuencia semanal no supere 2.5 impresiones por usuario.'],
+      ['Ritmo y frecuencia', COL[m.marca], `La frecuencia va en <b>${F.d2(m.frecuencia)}</b> con un alcance de <b>${F.int(m.alcance)}</b>.${T.dias > 1 ? ` El ${dn(hi.fecha)} sumó <b>${F.pct(hi.impresiones / lo.impresiones - 1)}</b> más impresiones que el ${dn(lo.fecha)} y ${F.int(hi.comentarios)} comentarios.` : ''}`,
+        'La audiencia está lejos de saturarse: se puede ampliar el alcance cuidando que la frecuencia semanal no supere 2.5.'],
       ['Segmentación', COL['Cebión'], `Las mujeres representan el <b>${F.pct(muj)}</b> del alcance; el <b>${F.pct(e45)}</b> tiene 45 años o más y el <b>${F.pct(e55)}</b> tiene 55 años o más.`,
         'Priorizar el presupuesto en mujeres de 45 años o más y probar un público similar a quienes ya comentaron para sumar participación a menor costo.'],
       ['Cobertura geográfica', 'var(--cyan)', `Managua aporta el <b>${F.pct(mga)}</b> del alcance y el resto se reparte en <b>${ndep}</b> departamentos, encabezados por ${lista(otros)}.`,
@@ -310,7 +310,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const cre = ['FB', 'IG'].map((r) => { const rows = m.creativos.filter((c) => c.red === r); return { r, imp: sum(rows, 'impresiones'), dias: rows.length }; }).filter((c) => c.imp).sort((a, b) => b.imp - a.imp);
     const gen = m.genero.filter((g) => g.seg !== 'Desconocido'), gt = sum(gen, 'v'), GC = { Mujer: col, Hombre: m.marca === 'La Santé' ? 'var(--c-san-o)' : 'var(--navy)' };
     const ed = m.edad, et = sum(ed, 'v'), emx = Math.max(...ed.map((e) => e.v)), rg = m.region.slice(0, 4), rt = sum(m.genero, 'v'), rmx = rg[0].v;
-        const bt = [['Alcance', F.int(m.alcance), 'usuarios únicos'], ['Impresiones', F.int(m.T.imp), 'frecuencia ' + F.d2(m.frecuencia)], ['Interacciones', F.int(m.T.inter), VID[m.marca] ? 'incluye reproducciones del video' : F.pct1(m.T.tasa) + ' de interacción'],
+        const bt = [['Alcance', F.int(m.alcance), 'acumulado del periodo'], ['Impresiones', F.int(m.T.imp), 'frecuencia ' + F.d2(m.frecuencia)], ['Interacciones', F.int(m.T.inter), VID[m.marca] ? 'incluye reproducciones del video' : F.pct1(m.T.tasa) + ' de interacción'],
       ['Comentarios', F.int(m.T.com), 'participación'], m.T.likes != null ? ['Me gusta a la página', F.int(m.T.likes), 'nuevos seguidores'] : ['Días activa', String(m.T.dias), 'desde el ' + F.fecha(m.T.desde)], ['CPM', F.usd(m.cpm), 'costo por mil impresiones']];
     return `<section class="bsec" id="m-${ID[m.marca]}" style="--c:${col};--c2:${C2[m.marca]}">
       <div class="bban"><div class="plate">${logo(m)}</div><div class="bban-t"><small>Dinámica · Interacción</small><h2>${m.marca}</h2><p>${VID[m.marca] ? 'Video boosteado' : 'Publicación boosteada'} en Facebook e Instagram · ${rango(m)}</p></div></div>
