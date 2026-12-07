@@ -225,7 +225,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 </main>
 
 <script src="datos/noviembre.js?v=1"></script>
-<script src="datos.js?v=20261205"></script>
+<script src="datos.js?v=20261207"></script>
 <script>
 (() => {
   const D = window.DN_DIC, M = D.dinamicas, NOV = (window.DN_DATA || { dinamicas: [] }).dinamicas;
@@ -274,7 +274,8 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const rt = sum(m.genero, 'v'), mga = (m.region.find((r) => r.seg === 'Managua') || { v: 0 }).v / rt, otros = m.region.filter((r) => r.seg !== 'Managua').slice(0, 3).map((r) => r.seg);
     const ndep = m.region.filter((r) => r.seg !== 'Managua').length;
     const DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], dn = (s) => DIA[new Date(s + 'T12:00:00').getDay()];
-    const hi = [...d].sort((a, b) => b.impresiones - a.impresiones)[0], lo = [...d].sort((a, b) => a.impresiones - b.impresiones)[0];
+    const dk = d.filter((r) => r.fecha < D.actualizado).length >= 2 ? d.filter((r) => r.fecha < D.actualizado) : d; // sin el día en curso
+    const hi = [...dk].sort((a, b) => b.impresiones - a.impresiones)[0], lo = [...dk].sort((a, b) => a.impresiones - b.impresiones)[0];
     const lista = (a) => a.join(', ').replace(/, ([^,]*)$/, ' y $1');
     const dias = T.dias === 1 ? 'su primer día' : `sus primeros ${NUM[T.dias] || T.dias} días`;
     const cards = [
