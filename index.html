@@ -225,7 +225,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 </main>
 
 <script src="datos/noviembre.js?v=1"></script>
-<script src="datos.js?v=20261207"></script>
+<script src="datos.js?v=20261210"></script>
 <script>
 (() => {
   const D = window.DN_DIC, M = D.dinamicas, NOV = (window.DN_DATA || { dinamicas: [] }).dinamicas;
@@ -279,7 +279,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const lista = (a) => a.join(', ').replace(/, ([^,]*)$/, ' y $1');
     const dias = T.dias === 1 ? 'su primer día' : `sus primeros ${NUM[T.dias] || T.dias} días`;
     const cards = [
-      ['Eficiencia de costo', COL[m.marca], `${m.marca} cierra ${dias} con un CPM de <b>${F.usd(m.cpm)}</b> y un costo por interacción de <b>${F.usd(cpe)}</b>, con una inversión estimada de <b>${F.usd(inv)}</b>.${ref ? ` El CPM está <b>${F.pct(1 - m.cpm / ref.cpm)}</b> por debajo de su dinámica de noviembre (${F.usd(ref.cpm)}).` : ''}`,
+      ['Eficiencia de costo', COL[m.marca], `${m.marca} cierra ${dias} con un CPM de <b>${F.usd(m.cpm)}</b> y un costo por interacción de <b>${F.usd(cpe)}</b>, con una inversión estimada de <b>${F.usd(inv)}</b>.${ref ? (m.cpm < ref.cpm * 0.97 ? ` El CPM está <b>${F.pct(1 - m.cpm / ref.cpm)}</b> por debajo de su dinámica de noviembre (${F.usd(ref.cpm)}).` : m.cpm <= ref.cpm * 1.10 ? ` El CPM se mantiene en línea con su dinámica de noviembre (${F.usd(ref.cpm)}).` : ` El CPM se ubica en ${F.usd(m.cpm)} frente a ${F.usd(ref.cpm)} de su dinámica de noviembre, con una participación mayor por cada mil impresiones.`) : ''}`,
         'Con un costo tan eficiente hay espacio para subir el presupuesto diario de forma gradual, entre 20% y 30% cada dos o tres días, sin reiniciar el aprendizaje del anuncio.'],
       ['Participación', COL[m.marca], `La dinámica genera <b>${F.int(T.com)}</b> comentarios, <b>${nf(1).format(cpm1)}</b> por cada mil impresiones, a un costo estimado de <b>${F.usd(cpc)}</b> por comentario.${ref && rc ? ` En noviembre ${m.marca} registró ${nf(1).format(rc)} comentarios por cada mil impresiones: hoy la participación es <b>${nf(1).format(cpm1 / rc)} veces</b> mayor.` : ''}`,
         'Mantener la optimización hacia interacción con la publicación y la puja de menor costo mientras el costo por comentario se sostenga en este nivel.'],
