@@ -259,7 +259,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 
   const VID = {};
   const topA = [...M].sort((a, b) => b.alcance - a.alcance)[0];
-  document.getElementById('tiles').innerHTML = [['Impresiones', F.int(imp), M.length === 1 ? 'una dinámica' : (NUM[M.length] || M.length) + ' dinámicas'], ['Interacciones', F.int(inter), F.pct1(inter / imp) + ' de interacción'], ['Comentarios', F.int(com), M.length === 1 ? 'participación en la dinámica' : 'participación en las dinámicas'], [M.length === 1 ? 'Alcance' : 'Alcance mayor', F.int(topA.alcance), M.length === 1 ? 'alcance de ' + topA.marca : topA.marca, COL[topA.marca]]]
+  document.getElementById('tiles').innerHTML = [[M.length === 1 ? 'Alcance' : 'Alcance mayor', F.int(topA.alcance), M.length === 1 ? 'alcance de ' + topA.marca : topA.marca, COL[topA.marca]], ['Impresiones', F.int(imp), M.length === 1 ? 'una dinámica' : (NUM[M.length] || M.length) + ' dinámicas'], ['Interacciones', F.int(inter), F.pct1(inter / imp) + ' de interacción'], ['Comentarios', F.int(com), M.length === 1 ? 'participación en la dinámica' : 'participación en las dinámicas']]
     .map(([a, b, c, col]) => `<div class="tile" style="--c:${col || 'var(--cyan)'}"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('');
 
   // Comparativo
