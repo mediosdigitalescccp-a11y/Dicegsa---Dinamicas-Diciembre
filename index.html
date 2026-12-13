@@ -225,7 +225,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 </main>
 
 <script src="datos/noviembre.js?v=1"></script>
-<script src="datos.js?v=20261210"></script>
+<script src="datos.js?v=20261213"></script>
 <script>
 (() => {
   const D = window.DN_DIC, M = D.dinamicas, NOV = (window.DN_DATA || { dinamicas: [] }).dinamicas;
@@ -248,12 +248,12 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     hide() { t.style.opacity = 0; } }; };
 
   M.forEach((m) => { const d = m.diario; m.T = { imp: sum(d, 'impresiones'), inter: sum(d, 'interacciones'), com: sum(d, 'comentarios'), likes: d.some((r) => r.likes != null) ? sum(d, 'likes') : null, desde: d[0].fecha, hasta: d[d.length - 1].fecha, dias: d.length };
-    m.T.tasa = m.T.inter / m.T.imp; m.T.activa = m.T.hasta >= hoy; });
+    m.T.tasa = m.T.inter / m.T.imp; m.T.activa = m.T.hasta >= D.actualizado; });
   const imp = sum(M.map((m) => m.T), 'imp'), inter = sum(M.map((m) => m.T), 'inter'), com = sum(M.map((m) => m.T), 'com');
-  const rango = (m) => `Inicio: ${F.fecha(m.T.desde)}`;
+  const rango = (m) => m.T.activa ? `Inicio: ${F.fecha(m.T.desde)} · en curso` : `Del ${F.fecha(m.T.desde)} al ${F.fecha(m.T.hasta)} · finalizada`;
 
   document.getElementById('h1m').textContent = M.map((m) => m.marca).join(', ').replace(/, ([^,]*)$/, ' y $1');
-  document.getElementById('lead').innerHTML = `En diciembre ${M.length === 1 ? 'arrancó una dinámica' : 'corren ' + (NUM[M.length] || M.length) + ' dinámicas'}: ${M.map((m) => `<b>${m.marca}</b> (desde el ${F.fecha(m.T.desde)})`).join(', ').replace(/, ([^,]*)$/, ' y $1')}. ${M.length === 1 ? 'Suma' : 'Juntas suman'} <b>${F.int(imp)}</b> impresiones, <b>${F.int(inter)}</b> interacciones y <b>${F.int(com)}</b> comentarios.`;
+  document.getElementById('lead').innerHTML = `En diciembre ${M.length === 1 ? 'arrancó una dinámica' : 'se han pautado ' + (NUM[M.length] || M.length) + ' dinámicas'}: ${((a) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0])(M.map((m) => `<b>${m.marca}</b> (${m.T.activa ? 'desde el ' + F.fecha(m.T.desde) + ', en curso' : 'del ' + F.fecha(m.T.desde) + ' al ' + F.fecha(m.T.hasta) + ', finalizada'})`))}. ${M.length === 1 ? 'Suma' : 'Juntas suman'} <b>${F.int(imp)}</b> impresiones, <b>${F.int(inter)}</b> interacciones y <b>${F.int(com)}</b> comentarios.`;
   document.getElementById('chips').innerHTML = M.map((m) => `<a class="hchip" href="#m-${ID[m.marca]}" style="--c:${COL[m.marca]}">${logo(m)}<span><b>${rango(m)}</b><small>${F.int(m.T.inter)} interacciones · ${F.int(m.T.com)} comentarios</small></span></a>`).join('');
   document.getElementById('nav').insertAdjacentHTML('beforeend', M.map((m) => `<a href="#m-${ID[m.marca]}" data-t="m-${ID[m.marca]}" style="--c:${COL[m.marca]}">${m.marca}</a>`).join(''));
 
@@ -312,7 +312,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const gen = m.genero.filter((g) => g.seg !== 'Desconocido'), gt = sum(gen, 'v'), GC = { Mujer: col, Hombre: m.marca === 'La Santé' ? 'var(--c-san-o)' : 'var(--navy)' };
     const ed = m.edad, et = sum(ed, 'v'), emx = Math.max(...ed.map((e) => e.v)), rg = m.region.slice(0, 4), rt = sum(m.genero, 'v'), rmx = rg[0].v;
         const bt = [['Alcance', F.int(m.alcance), 'acumulado del periodo'], ['Impresiones', F.int(m.T.imp), 'frecuencia ' + F.d2(m.frecuencia)], ['Interacciones', F.int(m.T.inter), VID[m.marca] ? 'incluye reproducciones del video' : F.pct1(m.T.tasa) + ' de interacción'],
-      ['Comentarios', F.int(m.T.com), 'participación'], m.T.likes != null ? ['Me gusta a la página', F.int(m.T.likes), 'nuevos seguidores'] : ['Días activa', String(m.T.dias), 'desde el ' + F.fecha(m.T.desde)], ['CPM', F.usd(m.cpm), 'costo por mil impresiones']];
+      ['Comentarios', F.int(m.T.com), 'participación'], m.T.likes != null ? ['Me gusta a la página', F.int(m.T.likes), 'nuevos seguidores'] : ['Días activa', String(m.T.dias), m.T.activa ? 'desde el ' + F.fecha(m.T.desde) : 'del ' + F.fecha(m.T.desde) + ' al ' + F.fecha(m.T.hasta)], ['CPM', F.usd(m.cpm), 'costo por mil impresiones']];
     return `<section class="bsec" id="m-${ID[m.marca]}" style="--c:${col};--c2:${C2[m.marca]}">
       <div class="bban"><div class="plate">${logo(m)}</div><div class="bban-t"><small>Dinámica · Interacción</small><h2>${m.marca}</h2><p>${VID[m.marca] ? 'Video boosteado' : 'Publicación boosteada'} en Facebook e Instagram · ${rango(m)}</p></div></div>
       <div class="btiles">${bt.map(([a, b, c]) => `<div class="tile"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('')}</div>
