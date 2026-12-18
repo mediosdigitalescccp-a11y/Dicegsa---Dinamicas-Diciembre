@@ -39,6 +39,6 @@ for k, s in enumerate(starts):
     if di_ != dc: print('aviso', clave, 'impresiones global', di_, 'creativos', dc)
     out.append(dict(marca=MARCA.get(clave, clave.title()), **res, diario=dia, creativos=cre, thumb=thumb, genero=gen, edad=edad, region=region))
 out.sort(key=lambda m: m['diario'][0]['fecha'])
-data = dict(dinamicas=out, actualizado=max(d['fecha'] for m in out for d in m['diario']))
+data = dict(dinamicas=out, actualizado=__import__('os').environ.get('ACTUALIZADO') or max(d['fecha'] for m in out for d in m['diario']))
 open(os.path.join(D0, '..', 'datos.js'), 'w', encoding='utf-8').write('window.DN_DIC = ' + json.dumps(data, ensure_ascii=False) + ';\n')
 print([(m['marca'], m['alcance'], sum(d['impresiones'] for d in m['diario']), sum(d['comentarios'] for d in m['diario'])) for m in out], data['actualizado'])

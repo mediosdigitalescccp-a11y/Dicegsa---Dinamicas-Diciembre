@@ -225,7 +225,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 </main>
 
 <script src="datos/noviembre.js?v=1"></script>
-<script src="datos.js?v=202612141202"></script>
+<script src="datos.js?v=202612181000"></script>
 <script>
 (() => {
   const D = window.DN_DIC, M = D.dinamicas, NOV = (window.DN_DATA || { dinamicas: [] }).dinamicas;
@@ -277,11 +277,11 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const dk = d.filter((r) => r.fecha < D.actualizado).length >= 2 ? d.filter((r) => r.fecha < D.actualizado) : d; // sin el día en curso
     const hi = [...dk].sort((a, b) => b.impresiones - a.impresiones)[0], lo = [...dk].sort((a, b) => a.impresiones - b.impresiones)[0];
     const lista = (a) => a.join(', ').replace(/, ([^,]*)$/, ' y $1');
-    const dias = T.dias === 1 ? 'su primer día' : `sus primeros ${NUM[T.dias] || T.dias} días`;
+    const dias = T.dias === 1 ? 'su primer día' : T.activa ? `sus primeros ${NUM[T.dias] || T.dias} días` : `sus ${NUM[T.dias] || T.dias} días de pauta`;
     const cards = [
       ['Eficiencia de costo', COL[m.marca], `${m.marca} cierra ${dias} con un CPM de <b>${F.usd(m.cpm)}</b> y un costo por interacción de <b>${F.usd(cpe)}</b>, con una inversión estimada de <b>${F.usd(inv)}</b>.${ref ? (m.cpm < ref.cpm * 0.97 ? ` El CPM está <b>${F.pct(1 - m.cpm / ref.cpm)}</b> por debajo de su dinámica de noviembre (${F.usd(ref.cpm)}).` : m.cpm <= ref.cpm * 1.10 ? ` El CPM se mantiene en línea con su dinámica de noviembre (${F.usd(ref.cpm)}).` : ` El CPM se ubica en ${F.usd(m.cpm)} frente a ${F.usd(ref.cpm)} de su dinámica de noviembre, con una participación mayor por cada mil impresiones.`) : ''}`,
         'Con un costo tan eficiente hay espacio para subir el presupuesto diario de forma gradual, entre 20% y 30% cada dos o tres días, sin reiniciar el aprendizaje del anuncio.'],
-      ['Participación', COL[m.marca], `La dinámica genera <b>${F.int(T.com)}</b> comentarios, <b>${nf(1).format(cpm1)}</b> por cada mil impresiones, a un costo estimado de <b>${F.usd(cpc)}</b> por comentario.${ref && rc ? ` En noviembre ${m.marca} registró ${nf(1).format(rc)} comentarios por cada mil impresiones: hoy la participación es <b>${nf(1).format(cpm1 / rc)} veces</b> mayor.` : ''}`,
+      ['Participación', COL[m.marca], `La dinámica ${T.activa ? 'genera' : 'generó'} <b>${F.int(T.com)}</b> comentarios, <b>${nf(1).format(cpm1)}</b> por cada mil impresiones, a un costo estimado de <b>${F.usd(cpc)}</b> por comentario.${ref && rc ? ` En noviembre ${m.marca} registró ${nf(1).format(rc)} comentarios por cada mil impresiones: ${T.activa ? 'hoy la participación es' : 'en diciembre la participación fue'} <b>${nf(1).format(cpm1 / rc)} veces</b> mayor.` : ''}`,
         'Mantener la optimización hacia interacción con la publicación y la puja de menor costo mientras el costo por comentario se sostenga en este nivel.'],
       ['Plataforma', 'var(--c-ig)', `Instagram concentra el <b>${F.pct(igs)}</b> de las impresiones y Facebook el <b>${F.pct(fbs)}</b>. La entrega automática está llevando el presupuesto a la red donde la dinámica rinde más.`,
         'Conservar las ubicaciones automáticas y revisar la participación de Facebook al cierre; si se quiere controlar su peso, separar un conjunto de anuncios por red.'],
