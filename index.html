@@ -300,19 +300,33 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const hi = [...dk].sort((a, b) => b.impresiones - a.impresiones)[0], lo = [...dk].sort((a, b) => a.impresiones - b.impresiones)[0];
     const lista = (a) => a.join(', ').replace(/, ([^,]*)$/, ' y $1');
     const dias = T.dias === 1 ? 'su primer día' : T.activa ? `sus primeros ${NUM[T.dias] || T.dias} días` : `sus ${NUM[T.dias] || T.dias} días de pauta`;
+    const OPD = {
+      Lubriderm: { efi: `Sostener el CPM de diciembre en la próxima dinámica de Lubriderm y destinar la eficiencia a sumar días de pauta.`,
+        par: `La mecánica de diciembre multiplicó la participación: usar el formato estático con la pregunta en grande como base para las próximas dinámicas de Lubriderm.`,
+        pla: `Aprovechar el peso de Instagram con historias que lleven a la publicación y Reels con el beneficio de hidratación.`,
+        rit: `Arrancar la próxima dinámica antes del fin de semana, cuando Lubriderm logró su mayor entrega y participación.`,
+        seg: `Hablarle a mujeres de 45 años o más con mensajes de hidratación y cuidado de la piel, y probar un público similar a quienes comentaron.`,
+        cob: (dep) => `Con casi la mitad del alcance en Managua, sumar piezas para ${dep} y ampliar la base de participantes de Lubriderm.` },
+      'Cebión': { efi: `Con un CPM menor al de noviembre, la próxima dinámica de Cebión puede crecer en presupuesto sin elevar el costo por comentario.`,
+        par: `Cebión cuenta con una comunidad muy activa: responder, anunciar a los ganadores y mantener la conversación hasta la próxima dinámica.`,
+        pla: `Seguir priorizando Instagram con stickers de respuesta en historias, y usar Facebook para sumar participantes adultos.`,
+        rit: `Hacer coincidir el cierre de la próxima dinámica con el fin de semana, cuando la entrega de Cebión se multiplicó.`,
+        seg: `Dirigir los mensajes a las mamás que cuidan las defensas de la familia y probar un público similar a quienes comentaron.`,
+        cob: (dep) => `Managua lidera el alcance de Cebión: mantenerla como base y sumar mensajes para ${dep}.` } };
+    const od = (k, def) => (!T.activa && OPD[m.marca] && OPD[m.marca][k]) || def;
     const cards = [
       ['Eficiencia de costo', COL[m.marca], `${m.marca} ${T.activa ? 'lleva' : 'cerró'} ${dias} con un CPM eficiente de <b>${F.usd(m.cpm)}</b> y un costo por interacción de <b>${F.usd(cpe)}</b>, con una inversión estimada de <b>${F.usd(inv)}</b>.${ref ? (m.cpm < ref.cpm * 0.97 ? ` El CPM está <b>${F.pct(1 - m.cpm / ref.cpm)}</b> por debajo de su dinámica de noviembre (${F.usd(ref.cpm)}).` : m.cpm <= ref.cpm * 1.10 ? ` El CPM se mantiene en línea con su dinámica de noviembre (${F.usd(ref.cpm)}).` : ` El CPM se ubica en ${F.usd(m.cpm)} frente a ${F.usd(ref.cpm)} de su dinámica de noviembre, con una participación mayor por cada mil impresiones.`) : ''}`,
-        T.activa ? 'Con un costo tan eficiente hay espacio para subir el presupuesto diario de forma gradual, entre 20% y 30% cada dos o tres días, sin reiniciar el aprendizaje del anuncio.' : 'Con un costo tan eficiente, la próxima dinámica de la marca puede crecer en presupuesto y duración para multiplicar la participación.'],
+        od('efi', 'Con un costo tan eficiente hay espacio para subir el presupuesto diario de forma gradual, entre 20% y 30% cada dos o tres días, sin reiniciar el aprendizaje del anuncio.')],
       ['Participación', COL[m.marca], `La dinámica ${T.activa ? 'genera' : 'generó'} <b>${F.int(T.com)}</b> comentarios, <b>${nf(1).format(cpm1)}</b> por cada mil impresiones, a un costo estimado de <b>${F.usd(cpc)}</b> por comentario.${ref && rc ? ` En noviembre ${m.marca} registró ${nf(1).format(rc)} comentarios por cada mil impresiones: ${T.activa ? 'hoy la participación es' : 'en diciembre la participación fue'} <b>${nf(1).format(cpm1 / rc)} veces</b> mayor.` : ''}`,
-        T.activa ? 'Mantener la optimización hacia interacción con la publicación y la puja de menor costo mientras el costo por comentario se sostenga en este nivel.' : 'Replicar en la próxima dinámica la optimización hacia interacción con la publicación y la puja de menor costo, que lograron este nivel de participación.'],
+        od('par', 'Mantener la optimización hacia interacción con la publicación y la puja de menor costo mientras el costo por comentario se sostenga en este nivel.')],
       ['Plataforma', 'var(--c-ig)', `Instagram ${T.activa ? 'concentra' : 'concentró'} el <b>${F.pct(igs)}</b> de las impresiones y Facebook el <b>${F.pct(fbs)}</b>. La entrega automática ${T.activa ? 'está llevando' : 'llevó'} el presupuesto a la red donde la dinámica rinde más.`,
-        T.activa ? 'Conservar las ubicaciones automáticas y revisar la participación de Facebook al cierre; si se quiere controlar su peso, separar un conjunto de anuncios por red.' : 'Conservar las ubicaciones automáticas en la próxima dinámica, que ya demostraron llevar la inversión a donde más rinde.'],
+        od('pla', 'Conservar las ubicaciones automáticas y revisar la participación de Facebook al cierre; si se quiere controlar su peso, separar un conjunto de anuncios por red.')],
       ['Ritmo y frecuencia', COL[m.marca], `${T.activa ? 'La frecuencia va en' : 'La dinámica cerró con una frecuencia de'} <b>${F.d2(m.frecuencia)}</b> y un alcance de <b>${F.int(m.alcance)}</b> usuarios.${T.dias > 1 ? ` El ${dn(hi.fecha)} sumó <b>${F.pct(hi.impresiones / lo.impresiones - 1)}</b> más impresiones que el ${dn(lo.fecha)} y ${F.int(hi.comentarios)} comentarios.` : ''}`,
-        T.activa ? 'La audiencia está lejos de saturarse: se puede ampliar el alcance cuidando que la frecuencia semanal no supere 2.5.' : 'Con una audiencia lejos de saturarse, la próxima dinámica puede ampliar su alcance cuidando que la frecuencia semanal no supere 2.5.'],
+        od('rit', 'La audiencia está lejos de saturarse: se puede ampliar el alcance cuidando que la frecuencia semanal no supere 2.5.')],
       ['Segmentación', COL['Cebión'], `Las mujeres representan el <b>${F.pct(muj)}</b> del alcance; el <b>${F.pct(e45)}</b> tiene 45 años o más y el <b>${F.pct(e55)}</b> tiene 55 años o más.`,
-        'Priorizar el presupuesto en mujeres de 45 años o más y probar un público similar a quienes ya comentaron para sumar participación a menor costo.'],
+        od('seg', 'Priorizar el presupuesto en mujeres de 45 años o más y probar un público similar a quienes ya comentaron para sumar participación a menor costo.')],
       ['Cobertura geográfica', 'var(--cyan)', `Managua ${T.activa ? 'aporta' : 'aportó'} el <b>${F.pct(mga)}</b> del alcance y el resto se ${T.activa ? 'reparte' : 'repartió'} en <b>${ndep}</b> departamentos, encabezados por ${lista(otros)}.`,
-        `Mantener la segmentación nacional, que amplía la base de participantes, y reforzar con presupuesto a ${lista(otros)} si se busca más volumen fuera de la capital.`]
+        od('cob', null) ? OPD[m.marca].cob(lista(otros)) : `Mantener la segmentación nacional, que amplía la base de participantes, y reforzar con presupuesto a ${lista(otros)} si se busca más volumen fuera de la capital.`]
     ];
     document.getElementById('finds').innerHTML = cards.map(([k, c, tx, o]) => `<div class="find" style="--c:${c}"><small>${k}</small>${tx}<p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
   }
