@@ -271,7 +271,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   M.forEach((m) => { const d = m.diario; m.T = { imp: sum(d, 'impresiones'), inter: sum(d, 'interacciones'), com: sum(d, 'comentarios'), likes: d.some((r) => r.likes != null) ? sum(d, 'likes') : null, desde: d[0].fecha, hasta: d[d.length - 1].fecha, dias: d.length };
     m.T.tasa = m.T.inter / m.T.imp; m.T.activa = m.T.hasta >= D.actualizado; });
   const imp = sum(M.map((m) => m.T), 'imp'), inter = sum(M.map((m) => m.T), 'inter'), com = sum(M.map((m) => m.T), 'com');
-  const rango = (m) => m.T.activa ? `Inicio: ${F.fecha(m.T.desde)} · en curso` : `Del ${F.fecha(m.T.desde)} al ${F.fecha(m.T.hasta)} · finalizada`;
+  const rango = (m) => `Inicio: ${F.fecha(m.T.desde)}`;
 
   document.getElementById('h1m').textContent = M.map((m) => m.marca).join(', ').replace(/, ([^,]*)$/, ' y $1');
   if (SOLO) document.querySelector('.hero h1 span').textContent = 'Dinámica de diciembre · Interacción';
