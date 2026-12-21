@@ -181,7 +181,12 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 .mlinks { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .mlinks a { color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 5px 12px; background: rgba(255,255,255,.6); }
 .mlinks a:hover { border-color: currentColor; }
-.solo .hero-chips { grid-template-columns: 1fr; }
+.solo .hero-chips { grid-template-columns: minmax(0, 340px); justify-content: end; }
+.solo .hchip { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; padding: 28px 24px; border-left-width: 6px; }
+.solo .hchip .logo { height: 120px; place-items: center; }
+.solo .hchip .logo img { max-height: 120px; max-width: 280px; }
+.solo .hchip b { font-size: 15px; } .solo .hchip small { font-size: 12px; }
+@media (max-width: 900px) { .solo .hero-chips { justify-content: stretch; grid-template-columns: 1fr; } .solo .hchip .logo { height: 90px; } .solo .hchip .logo img { max-height: 90px; max-width: 220px; } }
 </style>
 </head>
 <body>
@@ -199,7 +204,6 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
       <div class="tags"><span class="tag">Meta · Facebook e Instagram</span><span class="tag">Nicaragua · Diciembre 2026</span></div>
       <h1><span>Dinámicas de diciembre · Interacción</span><b id="h1m" style="font-weight:inherit">—</b></h1>
       <p class="lead" id="lead">—</p>
-      <p class="mlinks" id="mlinks"></p>
     </div>
     <div class="hero-chips" id="chips"></div>
   </header>
@@ -242,7 +246,8 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   if (SOLO) { document.body.classList.add('solo'); document.title = 'Dicegsa · Dinámica ' + SOLO + ' · CCCP UM';
     const h2 = document.querySelector('#comparativo h2'); if (h2) h2.textContent = 'Resultados de la dinámica';
     const sp = document.querySelector('#comparativo > p'); if (sp) sp.textContent = 'Resumen de resultados y hallazgos estratégicos de ' + SOLO + '.';
-    const na = document.querySelector('.nav a[href="#comparativo"]'); if (na) na.textContent = 'Resultados'; }
+    const na = document.querySelector('.nav a[href="#comparativo"]'); if (na) na.textContent = 'Resultados';
+    const hs = document.querySelector('#finds')?.previousElementSibling; if (hs) hs.textContent = 'Aprendizajes y oportunidades para seguir creciendo con ' + SOLO + '.'; }
   { const ml = document.getElementById('mlinks'); if (ml) ml.innerHTML = SOLO ? `<a href="./">Ver el reporte consolidado de las dinámicas de diciembre</a>`
       : 'Reporte por marca: ' + Object.entries(SL).filter(([, v]) => MALL0.some((m) => m.marca === v)).map(([k, v]) => `<a href="${k}/">${v}</a>`).join(''); }
   const COL = { Neurobion: 'var(--c-neu)', 'Cebión': 'var(--c-ceb)', Lubriderm: 'var(--c-lub)', 'La Santé': 'var(--c-san)' };
@@ -296,17 +301,17 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const lista = (a) => a.join(', ').replace(/, ([^,]*)$/, ' y $1');
     const dias = T.dias === 1 ? 'su primer día' : T.activa ? `sus primeros ${NUM[T.dias] || T.dias} días` : `sus ${NUM[T.dias] || T.dias} días de pauta`;
     const cards = [
-      ['Eficiencia de costo', COL[m.marca], `${m.marca} cierra ${dias} con un CPM de <b>${F.usd(m.cpm)}</b> y un costo por interacción de <b>${F.usd(cpe)}</b>, con una inversión estimada de <b>${F.usd(inv)}</b>.${ref ? (m.cpm < ref.cpm * 0.97 ? ` El CPM está <b>${F.pct(1 - m.cpm / ref.cpm)}</b> por debajo de su dinámica de noviembre (${F.usd(ref.cpm)}).` : m.cpm <= ref.cpm * 1.10 ? ` El CPM se mantiene en línea con su dinámica de noviembre (${F.usd(ref.cpm)}).` : ` El CPM se ubica en ${F.usd(m.cpm)} frente a ${F.usd(ref.cpm)} de su dinámica de noviembre, con una participación mayor por cada mil impresiones.`) : ''}`,
-        'Con un costo tan eficiente hay espacio para subir el presupuesto diario de forma gradual, entre 20% y 30% cada dos o tres días, sin reiniciar el aprendizaje del anuncio.'],
+      ['Eficiencia de costo', COL[m.marca], `${m.marca} ${T.activa ? 'lleva' : 'cerró'} ${dias} con un CPM eficiente de <b>${F.usd(m.cpm)}</b> y un costo por interacción de <b>${F.usd(cpe)}</b>, con una inversión estimada de <b>${F.usd(inv)}</b>.${ref ? (m.cpm < ref.cpm * 0.97 ? ` El CPM está <b>${F.pct(1 - m.cpm / ref.cpm)}</b> por debajo de su dinámica de noviembre (${F.usd(ref.cpm)}).` : m.cpm <= ref.cpm * 1.10 ? ` El CPM se mantiene en línea con su dinámica de noviembre (${F.usd(ref.cpm)}).` : ` El CPM se ubica en ${F.usd(m.cpm)} frente a ${F.usd(ref.cpm)} de su dinámica de noviembre, con una participación mayor por cada mil impresiones.`) : ''}`,
+        T.activa ? 'Con un costo tan eficiente hay espacio para subir el presupuesto diario de forma gradual, entre 20% y 30% cada dos o tres días, sin reiniciar el aprendizaje del anuncio.' : 'Con un costo tan eficiente, la próxima dinámica de la marca puede crecer en presupuesto y duración para multiplicar la participación.'],
       ['Participación', COL[m.marca], `La dinámica ${T.activa ? 'genera' : 'generó'} <b>${F.int(T.com)}</b> comentarios, <b>${nf(1).format(cpm1)}</b> por cada mil impresiones, a un costo estimado de <b>${F.usd(cpc)}</b> por comentario.${ref && rc ? ` En noviembre ${m.marca} registró ${nf(1).format(rc)} comentarios por cada mil impresiones: ${T.activa ? 'hoy la participación es' : 'en diciembre la participación fue'} <b>${nf(1).format(cpm1 / rc)} veces</b> mayor.` : ''}`,
-        'Mantener la optimización hacia interacción con la publicación y la puja de menor costo mientras el costo por comentario se sostenga en este nivel.'],
-      ['Plataforma', 'var(--c-ig)', `Instagram concentra el <b>${F.pct(igs)}</b> de las impresiones y Facebook el <b>${F.pct(fbs)}</b>. La entrega automática está llevando el presupuesto a la red donde la dinámica rinde más.`,
-        'Conservar las ubicaciones automáticas y revisar la participación de Facebook al cierre; si se quiere controlar su peso, separar un conjunto de anuncios por red.'],
-      ['Ritmo y frecuencia', COL[m.marca], `La frecuencia va en <b>${F.d2(m.frecuencia)}</b> con un alcance de <b>${F.int(m.alcance)}</b>.${T.dias > 1 ? ` El ${dn(hi.fecha)} sumó <b>${F.pct(hi.impresiones / lo.impresiones - 1)}</b> más impresiones que el ${dn(lo.fecha)} y ${F.int(hi.comentarios)} comentarios.` : ''}`,
-        'La audiencia está lejos de saturarse: se puede ampliar el alcance cuidando que la frecuencia semanal no supere 2.5.'],
+        T.activa ? 'Mantener la optimización hacia interacción con la publicación y la puja de menor costo mientras el costo por comentario se sostenga en este nivel.' : 'Replicar en la próxima dinámica la optimización hacia interacción con la publicación y la puja de menor costo, que lograron este nivel de participación.'],
+      ['Plataforma', 'var(--c-ig)', `Instagram ${T.activa ? 'concentra' : 'concentró'} el <b>${F.pct(igs)}</b> de las impresiones y Facebook el <b>${F.pct(fbs)}</b>. La entrega automática ${T.activa ? 'está llevando' : 'llevó'} el presupuesto a la red donde la dinámica rinde más.`,
+        T.activa ? 'Conservar las ubicaciones automáticas y revisar la participación de Facebook al cierre; si se quiere controlar su peso, separar un conjunto de anuncios por red.' : 'Conservar las ubicaciones automáticas en la próxima dinámica, que ya demostraron llevar la inversión a donde más rinde.'],
+      ['Ritmo y frecuencia', COL[m.marca], `${T.activa ? 'La frecuencia va en' : 'La dinámica cerró con una frecuencia de'} <b>${F.d2(m.frecuencia)}</b> y un alcance de <b>${F.int(m.alcance)}</b> usuarios.${T.dias > 1 ? ` El ${dn(hi.fecha)} sumó <b>${F.pct(hi.impresiones / lo.impresiones - 1)}</b> más impresiones que el ${dn(lo.fecha)} y ${F.int(hi.comentarios)} comentarios.` : ''}`,
+        T.activa ? 'La audiencia está lejos de saturarse: se puede ampliar el alcance cuidando que la frecuencia semanal no supere 2.5.' : 'Con una audiencia lejos de saturarse, la próxima dinámica puede ampliar su alcance cuidando que la frecuencia semanal no supere 2.5.'],
       ['Segmentación', COL['Cebión'], `Las mujeres representan el <b>${F.pct(muj)}</b> del alcance; el <b>${F.pct(e45)}</b> tiene 45 años o más y el <b>${F.pct(e55)}</b> tiene 55 años o más.`,
         'Priorizar el presupuesto en mujeres de 45 años o más y probar un público similar a quienes ya comentaron para sumar participación a menor costo.'],
-      ['Cobertura geográfica', 'var(--cyan)', `Managua aporta el <b>${F.pct(mga)}</b> del alcance y el resto se reparte en <b>${ndep}</b> departamentos, encabezados por ${lista(otros)}.`,
+      ['Cobertura geográfica', 'var(--cyan)', `Managua ${T.activa ? 'aporta' : 'aportó'} el <b>${F.pct(mga)}</b> del alcance y el resto se ${T.activa ? 'reparte' : 'repartió'} en <b>${ndep}</b> departamentos, encabezados por ${lista(otros)}.`,
         `Mantener la segmentación nacional, que amplía la base de participantes, y reforzar con presupuesto a ${lista(otros)} si se busca más volumen fuera de la capital.`]
     ];
     document.getElementById('finds').innerHTML = cards.map(([k, c, tx, o]) => `<div class="find" style="--c:${c}"><small>${k}</small>${tx}<p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
