@@ -177,6 +177,11 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   .sec h2 { font-size: 17px; flex: 0 1 auto; }
   .sec i { width: 38px; height: 38px; border-radius: 12px; }
 }
+/* Reporte por marca */
+.mlinks { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.mlinks a { color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 5px 12px; background: rgba(255,255,255,.6); }
+.mlinks a:hover { border-color: currentColor; }
+.solo .hero-chips { grid-template-columns: 1fr; }
 </style>
 </head>
 <body>
@@ -194,6 +199,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
       <div class="tags"><span class="tag">Meta · Facebook e Instagram</span><span class="tag">Nicaragua · Diciembre 2026</span></div>
       <h1><span>Dinámicas de diciembre · Interacción</span><b id="h1m" style="font-weight:inherit">—</b></h1>
       <p class="lead" id="lead">—</p>
+      <p class="mlinks" id="mlinks"></p>
     </div>
     <div class="hero-chips" id="chips"></div>
   </header>
@@ -228,7 +234,17 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 <script src="datos.js?v=202612181000"></script>
 <script>
 (() => {
-  const D = window.DN_DIC, M = D.dinamicas, NOV = (window.DN_DATA || { dinamicas: [] }).dinamicas;
+  const D = window.DN_DIC, MALL0 = D.dinamicas, NOV = (window.DN_DATA || { dinamicas: [] }).dinamicas;
+  // Reporte por marca: ?marca=... (las carpetas por marca redirigen aquí)
+  const SL = { lubriderm: 'Lubriderm', cebion: 'Cebión' };
+  const SOLO = SL[(new URLSearchParams(location.search).get('marca') || '').toLowerCase()];
+  const M = SOLO ? MALL0.filter((m) => m.marca === SOLO) : MALL0;
+  if (SOLO) { document.body.classList.add('solo'); document.title = 'Dicegsa · Dinámica ' + SOLO + ' · CCCP UM';
+    const h2 = document.querySelector('#comparativo h2'); if (h2) h2.textContent = 'Resultados de la dinámica';
+    const sp = document.querySelector('#comparativo > p'); if (sp) sp.textContent = 'Resumen de resultados y hallazgos estratégicos de ' + SOLO + '.';
+    const na = document.querySelector('.nav a[href="#comparativo"]'); if (na) na.textContent = 'Resultados'; }
+  { const ml = document.getElementById('mlinks'); if (ml) ml.innerHTML = SOLO ? `<a href="./">Ver el reporte consolidado de las dinámicas de diciembre</a>`
+      : 'Reporte por marca: ' + Object.entries(SL).filter(([, v]) => MALL0.some((m) => m.marca === v)).map(([k, v]) => `<a href="${k}/">${v}</a>`).join(''); }
   const COL = { Neurobion: 'var(--c-neu)', 'Cebión': 'var(--c-ceb)', Lubriderm: 'var(--c-lub)', 'La Santé': 'var(--c-san)' };
   const C2 = { Neurobion: 'var(--c-neu-2)', 'Cebión': 'var(--c-ceb-2)', Lubriderm: 'var(--c-lub-2)', 'La Santé': 'var(--c-san-2)' };
   const ID = { Neurobion: 'neurobion', 'Cebión': 'cebion', Lubriderm: 'lubriderm', 'La Santé': 'lasante' };
@@ -253,7 +269,8 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   const rango = (m) => m.T.activa ? `Inicio: ${F.fecha(m.T.desde)} · en curso` : `Del ${F.fecha(m.T.desde)} al ${F.fecha(m.T.hasta)} · finalizada`;
 
   document.getElementById('h1m').textContent = M.map((m) => m.marca).join(', ').replace(/, ([^,]*)$/, ' y $1');
-  document.getElementById('lead').innerHTML = `En diciembre ${M.length === 1 ? 'arrancó una dinámica' : 'se han pautado ' + (NUM[M.length] || M.length) + ' dinámicas'}: ${((a) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0])(M.map((m) => `<b>${m.marca}</b> (${m.T.activa ? 'desde el ' + F.fecha(m.T.desde) + ', en curso' : 'del ' + F.fecha(m.T.desde) + ' al ' + F.fecha(m.T.hasta) + ', finalizada'})`))}. ${M.length === 1 ? 'Suma' : 'Juntas suman'} <b>${F.int(imp)}</b> impresiones, <b>${F.int(inter)}</b> interacciones y <b>${F.int(com)}</b> comentarios.`;
+  if (SOLO) document.querySelector('.hero h1 span').textContent = 'Dinámica de diciembre · Interacción';
+  document.getElementById('lead').innerHTML = SOLO ? ((m) => `La dinámica de <b>${m.marca}</b> ${m.T.activa ? 'corre desde el ' + F.fecha(m.T.desde) + ' (en curso)' : 'corrió del ' + F.fecha(m.T.desde) + ' al ' + F.fecha(m.T.hasta)} en Facebook e Instagram y ${m.T.activa ? 'suma' : 'sumó'} <b>${F.int(m.T.imp)}</b> impresiones, <b>${F.int(m.T.inter)}</b> interacciones y <b>${F.int(m.T.com)}</b> comentarios, con un alcance de <b>${F.int(m.alcance)}</b> usuarios y una frecuencia de <b>${F.d2(m.frecuencia)}</b>.`)(M[0]) : `En diciembre ${M.length === 1 ? 'arrancó una dinámica' : 'se han pautado ' + (NUM[M.length] || M.length) + ' dinámicas'}: ${((a) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0])(M.map((m) => `<b>${m.marca}</b> (${m.T.activa ? 'desde el ' + F.fecha(m.T.desde) + ', en curso' : 'del ' + F.fecha(m.T.desde) + ' al ' + F.fecha(m.T.hasta) + ', finalizada'})`))}. ${M.length === 1 ? 'Suma' : 'Juntas suman'} <b>${F.int(imp)}</b> impresiones, <b>${F.int(inter)}</b> interacciones y <b>${F.int(com)}</b> comentarios.`;
   document.getElementById('chips').innerHTML = M.map((m) => `<a class="hchip" href="#m-${ID[m.marca]}" style="--c:${COL[m.marca]}">${logo(m)}<span><b>${rango(m)}</b><small>${F.int(m.T.inter)} interacciones · ${F.int(m.T.com)} comentarios</small></span></a>`).join('');
   document.getElementById('nav').insertAdjacentHTML('beforeend', M.map((m) => `<a href="#m-${ID[m.marca]}" data-t="m-${ID[m.marca]}" style="--c:${COL[m.marca]}">${m.marca}</a>`).join(''));
 
