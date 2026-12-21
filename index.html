@@ -253,7 +253,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   const COL = { Neurobion: 'var(--c-neu)', 'Cebión': 'var(--c-ceb)', Lubriderm: 'var(--c-lub)', 'La Santé': 'var(--c-san)' };
   const C2 = { Neurobion: 'var(--c-neu-2)', 'Cebión': 'var(--c-ceb-2)', Lubriderm: 'var(--c-lub-2)', 'La Santé': 'var(--c-san-2)' };
   const ID = { Neurobion: 'neurobion', 'Cebión': 'cebion', Lubriderm: 'lubriderm', 'La Santé': 'lasante' };
-  const THUMB = Object.fromEntries(M.map((m) => [m.marca, m.thumb || {}]));
+  const THUMB = {}; // imágenes guardadas en img/ (los enlaces de Facebook vencen)
   const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
   const NET = { FB: ['Facebook', 'var(--c-fb)'], IG: ['Instagram', 'var(--c-ig)'] };
   const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
