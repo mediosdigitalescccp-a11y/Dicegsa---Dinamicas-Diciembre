@@ -13,7 +13,7 @@
 :root {
   --fg: #13284f; --muted: #5a6680; --line: #dbe5f0; --panel: #fff; --panel-2: #f3f8fc;
   --bg-1: #e9f4fb; --bg-2: #f7fbfe; --navy: #0b2a66; --cyan: #00a3e6;
-  --c-neu: #1b6ec2; --c-neu-2: #0d2a6e; --c-ceb: #eca21b; --c-ceb-2: #a85f00; --c-lub: #a77a3e; --c-lub-2: #5e4020; --c-san: #2b3a78; --c-san-2: #141c3f; --c-san-o: #f5a21b;
+  --c-neu: #1b6ec2; --c-neu-2: #0d2a6e; --c-ceb: #eca21b; --c-ceb-2: #a85f00; --c-lub: #a77a3e; --c-lub-2: #5e4020; --c-san: #2b3a78; --c-san-2: #141c3f; --c-san-o: #f5a21b; --c-hip: #d7262f; --c-hip-2: #8f1219;
   --c-fb: #1877f2; --c-ig: #d62976; --ok: #17935a; --radius: 14px; --gap: 14px;
   color-scheme: light;
 }
@@ -235,12 +235,12 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 </main>
 
 <script src="datos/noviembre.js?v=1"></script>
-<script src="datos.js?v=202612181000"></script>
+<script src="datos.js?v=202612221000"></script>
 <script>
 (() => {
   const D = window.DN_DIC, MALL0 = D.dinamicas, NOV = (window.DN_DATA || { dinamicas: [] }).dinamicas;
   // Reporte por marca: ?marca=... (las carpetas por marca redirigen aquí)
-  const SL = { lubriderm: 'Lubriderm', cebion: 'Cebión' };
+  const SL = { lubriderm: 'Lubriderm', cebion: 'Cebión', hipoglos: 'Hipoglós Sport' };
   const SOLO = SL[(new URLSearchParams(location.search).get('marca') || '').toLowerCase()];
   const M = SOLO ? MALL0.filter((m) => m.marca === SOLO) : MALL0;
   if (SOLO) { document.body.classList.add('solo'); document.title = 'Dicegsa · Dinámica ' + SOLO + ' · CCCP UM';
@@ -250,9 +250,9 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const hs = document.querySelector('#finds')?.previousElementSibling; if (hs) hs.textContent = 'Aprendizajes y oportunidades para seguir creciendo con ' + SOLO + '.'; }
   { const ml = document.getElementById('mlinks'); if (ml) ml.innerHTML = SOLO ? `<a href="./">Ver el reporte consolidado de las dinámicas de diciembre</a>`
       : 'Reporte por marca: ' + Object.entries(SL).filter(([, v]) => MALL0.some((m) => m.marca === v)).map(([k, v]) => `<a href="${k}/">${v}</a>`).join(''); }
-  const COL = { Neurobion: 'var(--c-neu)', 'Cebión': 'var(--c-ceb)', Lubriderm: 'var(--c-lub)', 'La Santé': 'var(--c-san)' };
-  const C2 = { Neurobion: 'var(--c-neu-2)', 'Cebión': 'var(--c-ceb-2)', Lubriderm: 'var(--c-lub-2)', 'La Santé': 'var(--c-san-2)' };
-  const ID = { Neurobion: 'neurobion', 'Cebión': 'cebion', Lubriderm: 'lubriderm', 'La Santé': 'lasante' };
+  const COL = { Neurobion: 'var(--c-neu)', 'Cebión': 'var(--c-ceb)', Lubriderm: 'var(--c-lub)', 'La Santé': 'var(--c-san)', 'Hipoglós Sport': 'var(--c-hip)' };
+  const C2 = { Neurobion: 'var(--c-neu-2)', 'Cebión': 'var(--c-ceb-2)', Lubriderm: 'var(--c-lub-2)', 'La Santé': 'var(--c-san-2)', 'Hipoglós Sport': 'var(--c-hip-2)' };
+  const ID = { Neurobion: 'neurobion', 'Cebión': 'cebion', Lubriderm: 'lubriderm', 'La Santé': 'lasante', 'Hipoglós Sport': 'hipoglos' };
   const THUMB = {}; // imágenes guardadas en img/ (los enlaces de Facebook vencen)
   const NUM = ['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'];
   const NET = { FB: ['Facebook', 'var(--c-fb)'], IG: ['Instagram', 'var(--c-ig)'] };
@@ -352,6 +352,25 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
         ['Mercado metropolitano', 'var(--cyan)', `Managua y Masaya ${verbo('concentran', 'concentraron')} el <b>${F.pct(metro)}</b> del alcance: la conversación de Lubriderm se centra en el área metropolitana, donde ${verbo('encuentra', 'encontró')} a su público más participativo.`,
           'Reforzar en Managua y Masaya el mensaje de dónde comprar, y sumar un conjunto para León y Chinandega que amplíe la base de participantes.']
       ],
+      'Hipoglós Sport': () => {
+        const inv1 = inv, cpi = inv1 / T.inter, igI = sum(m.creativos.filter((c) => c.red === 'IG'), 'impresiones') / T.imp;
+        const gh = sum(m.genero.filter((g) => g.seg === 'Hombre'), 'v') / gt, e2544b = eSum(/^(25|35)/), mx = [...m.edad].sort((a, b) => b.v - a.v)[0];
+        const fuera = 1 - mga, top3 = m.region.filter((r) => r.seg !== 'Managua').slice(0, 3).map((r) => r.seg);
+        const dia1 = dOrd[0], tasa1 = dia1.interacciones / dia1.impresiones;
+        return [
+          ['Mecánica que engancha', COL[m.marca], `La dinámica «Encuentra las 7 diferencias» ${verbo('logra', 'logró')} una tasa de interacción de <b>${F.pct1(T.tasa)}</b>${T.dias === 1 ? ' en su primer día' : ''}: <b>${F.int(T.inter)}</b> interacciones sobre <b>${F.int(T.imp)}</b> impresiones. El reto visual invita a detenerse en la pieza y a mirar el producto.`,
+            'Mantener mecánicas de observación como esta para Hipoglós Sport, que obligan a recorrer la pieza y ponen el producto frente al usuario durante más tiempo.'],
+          ['Costo por interacción', COL[m.marca], `Con una inversión estimada de <b>${F.usd(inv1)}</b>, cada interacción ${verbo('cuesta', 'costó')} <b>${cpi < .01 ? '$' + nf(3).format(cpi) : F.usd(cpi)}</b> y el alcance ${verbo('suma', 'sumó')} <b>${F.int(m.alcance)}</b> usuarios con una frecuencia de <b>${F.d2(m.frecuencia)}</b>.`,
+            'Con este costo por interacción, sumar presupuesto en los días de mayor actividad permite ampliar la base de participantes sin perder eficiencia.'],
+          ['Del me gusta al comentario', COL[m.marca], `La mayor parte de la respuesta ${verbo('llega', 'llegó')} en reacciones; los comentarios, que son la vía para participar por la tarjeta de regalo de C$1,000, ${verbo('son', 'fueron')} el <b>${F.pct1(T.com / T.inter)}</b> de las interacciones.`,
+            'Reforzar en el copy y en la pieza el llamado a comentar las diferencias encontradas, y responder a los primeros participantes para animar a otros a sumarse.'],
+          ['Instagram como vitrina', 'var(--c-ig)', `Instagram ${verbo('aporta', 'aportó')} el <b>${F.pct(igI)}</b> de las impresiones y Facebook el <b>${F.pct(1 - igI)}</b>: el formato visual del reto encuentra en Instagram su mejor escaparate.`,
+            'Acompañar la publicación con historias en Instagram que recuerden el reto y la fecha de cierre, para llevar tráfico al post de la dinámica.'],
+          ['Público activo', COL[m.marca], `El <b>${F.pct(e2544b)}</b> del alcance tiene entre 25 y 44 años y el grupo más grande es el de ${mx.seg.replace('-', ' a ')} años; los hombres ${verbo('representan', 'representaron')} el <b>${F.pct(gh)}</b>. Es el perfil que entrena, sale en bicicleta o corre y necesita protección de la piel.`,
+            'Conectar la dinámica con escenas de entrenamiento y con el beneficio de proteger la piel del roce, para que el premio refuerce el uso del producto.'],
+          ['Presencia nacional', 'var(--cyan)', `Managua ${verbo('concentra', 'concentró')} el <b>${F.pct(mga)}</b> del alcance y el <b>${F.pct(fuera)}</b> restante ${verbo('llega', 'llegó')} a <b>${ndep}</b> departamentos, encabezados por ${lista(top3)}.`,
+            `Sumar en ${lista(top3)} mensajes sobre puntos de venta para que la participación en la dinámica se convierta en conocimiento de dónde comprar Hipoglós Sport.`]
+        ]; },
       'Cebión': () => [
         ['Comunidad activa', COL[m.marca], `Cebión ${verbo('suma', 'sumó')} <b>${F.int(T.com)}</b> comentarios, <b>${nf(1).format(cpm1)}</b> por cada mil impresiones${rc ? `: <b>${nf(1).format(cpm1 / rc)} veces</b> la participación de su dinámica de noviembre` : ''}. La marca ya tiene una base que responde a sus convocatorias.`,
           'Convertir esa base en comunidad: anunciar a los ganadores, responder los comentarios y retomar la conversación con contenido de defensas entre dinámicas.'],

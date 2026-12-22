@@ -9,8 +9,9 @@ N = lambda x: float(str(x).replace(',', '') or 0)
 REG = {'Región Autónoma del Atlántico Norte': 'RACCN', 'Región Autónoma del Atlántico Sur': 'RACCS', 'Unknown': 'Desconocido'}
 reg = lambda x: REG.get(x, x.replace(' Department', ''))
 GEN = {'female': 'Mujer', 'male': 'Hombre', 'unknown': 'Desconocido'}
-MARCA = {'LUBRIDERM': 'Lubriderm', 'NEUROBION': 'Neurobion', 'CEBION': 'Cebión', 'LA_SANTE': 'La Santé', 'LASANTE': 'La Santé', 'LISTERINE': 'Listerine', 'HIPOGLOS': 'Hipoglós'}
+MARCA = {'LUBRIDERM': 'Lubriderm', 'NEUROBION': 'Neurobion', 'CEBION': 'Cebión', 'LA_SANTE': 'La Santé', 'LASANTE': 'La Santé', 'LISTERINE': 'Listerine', 'HIPOGLOS': 'Hipoglós Sport'}
 ORDEN = ['18-24', '25-34', '35-44', '45-54', '55-64', '65+']
+CUT = os.environ.get('CORTE', '9999')  # último día completo; el día en curso no entra (se conservan los totales de la hoja)
 starts = [i for i, x in enumerate(h) if x.startswith('Global') and '_GLOBAL_DIC' in x]
 out = []
 for k, s in enumerate(starts):
@@ -22,13 +23,15 @@ for k, s in enumerate(starts):
     for r in rows[1:]:
         if g(r, di)[:2] != '20': continue
         f, camp, a, i, e, cpe, cpm, com = [g(r, di + j) for j in range(8)]
-        dia.append(dict(fecha=f, alcance=int(N(a)), impresiones=int(N(i)), interacciones=int(N(e)), likes=None, comentarios=int(N(com)), cpm=N(cpm), cpe=N(cpe)))
         if g(r, di + 8): res = dict(campana=camp, frecuencia=N(g(r, di + 8)), cpm=N(g(r, di + 9)), alcance=int(N(g(r, di + 10))))
+        if f > CUT: continue
+        dia.append(dict(fecha=f, alcance=int(N(a)), impresiones=int(N(i)), interacciones=int(N(e)), likes=None, comentarios=int(N(com)), cpm=N(cpm), cpe=N(cpe)))
     dia.sort(key=lambda d: d['fecha'])
     cre, thumb = [], {}
     for r in rows[1:]:
         if g(r, ci)[:2] != '20': continue
         f, url, nom, a, i = [g(r, ci + j) for j in range(5)]
+        if f > CUT: continue
         red = 'FB' if nom.upper().endswith('_FB') else 'IG'
         cre.append(dict(fecha=f, red=red, nombre=nom, alcance=int(N(a)), impresiones=int(N(i))))
         thumb.setdefault(red, url)
